@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SULETECH X-15 | Premium Laptop Showcase</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- AOS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+    <!-- Swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+
+    <style>
+        :root {
+            --primary: #0a46ff;
+            --bg-light: #eef2f7;
+            --bg-dark: #050710;
+            --text-light: #222;
+            --text-dark: #f1f1f1;
+            --glass: rgba(255,255,255,0.15);
+            --glass-dark: rgba(0,0,0,0.25);
+            --card-light: rgba(255,255,255,0.35);
+            --card-dark: rgba(255,255,255,0.08);
+            --blur: 15px;
+            --shadow: rgba(0,0,0,0.2);
+        }
+
+        body {
+            background: var(--bg-light);
+            color: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.5s ease;
+            overflow-x: hidden;
+        }
+
+        body.dark {
+            background: var(--bg-dark);
+            color: var(--text-dark);
+        }
+
+        /* NAVBAR */
+        nav.navbar-custom {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 15px 2rem;
+            z-index: 999;
+            backdrop-filter: blur(var(--blur));
+            background: var(--glass-dark);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h3 {
+            margin: 0;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .toggle-theme {
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-theme:hover {
+            transform: rotate(20deg);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            padding: 200px 0 150px;
+            background: linear-gradient(135deg, #0a46ff, #081c3c, #000d28);
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before,
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            filter: blur(140px);
+            background: rgba(255,255,255,0.05);
+            animation: floatShapes 15s infinite alternate ease-in-out;
+        }
+
+        .hero::before { top: -120px; left: -150px; }
+        .hero::after { bottom: -150px; right: -180px; }
+
+        @keyframes floatShapes {
+            0% { transform: scale(1) translateY(0); }
+            100% { transform: scale(1.3) translateY(-40px); }
+        }
+
+        .hero-glass {
+            max-width: 750px;
+            margin: 0 auto 2rem;
+            padding: 40px 50px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 30px;
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+        }
+
+        .hero img {
+            max-width: 500px;
+            width: 90%;
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+            animation: float 5s ease-in-out infinite;
+            cursor: pointer;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px var(--shadow);
+        }
+
+        .hero img:hover {
+            transform: rotateY(8deg) rotateX(5deg) scale(1.07);
+            box-shadow: 0 15px 55px rgba(0,0,0,0.35);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-btn {
+            display: inline-block;
+            padding: 16px 50px;
+            border-radius: 50px;
+            font-weight: 600;
+            background: #fff;
+            color: var(--primary);
+            transition: all 0.4s ease;
+            box-shadow: 0 0 25px rgba(255,255,255,0.3);
+            margin-top: 20px;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 0 40px var(--primary);
+        }
+
+        .scroll-down {
+            margin-top: 60px;
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            opacity: 0.85;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(12px); }
+        }
+
+        /* GALLERY */
+        .gallery-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+            box-shadow: 0 10px 40px var(--shadow);
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 55px rgba(0,0,0,0.35);
+        }
+
+        /* SPECIFICATIONS */
+        .spec-card {
+            background: var(--card-light);
+            padding: 40px 30px;
+            border-radius: 25px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+        }
+
+        body.dark .spec-card {
+            background: var(--card-dark);
+        }
+
+        .spec-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+        }
+
+        .spec-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+            color: var(--primary);
+            text-shadow: 0 0 18px rgba(0,120,255,0.8);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #000;
+            color: #bbb;
+            padding: 50px 0;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero-glass {
+                padding: 30px 25px;
+            }
+            .hero img { max-width: 90%; }
+            .hero-btn { padding: 14px 40px; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav class="navbar-custom">
+        <h3>SULETECH</h3>
+        <i class="fa-solid fa-circle-half-stroke toggle-theme"></i>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container text-center">
+            <div class="hero-glass" data-aos="fade-up">
+                <h1 class="fw-bold display-4">SULETECH X-15 Laptop</h1>
+                <p class="lead">Powerful. Lightweight. Reliable.<br>Perfect for students & professionals.</p>
+            </div>
+
+            <img src="1.jpg" alt="Laptop Image" data-aos="zoom-in">
+
+            <br><br>
+
+            <a href="https://wa.me/255794457583?text=Hello%20SULETECH,%20I%20want%20to%20buy%20the%20SULETECH%20X-15%20Laptop."
+               target="_blank"
+               class="hero-btn"
+               data-aos="fade-up"
+               data-aos-delay="200">
+                Buy on WhatsApp
+            </a>
+
+            <div class="scroll-down text-white">
+                <i class="fa-solid fa-angles-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5" data-aos="fade-up">Gallery</h2>
+            <div class="row g-4">
+                <div class="col-md-3" data-aos="zoom-in"><div class="gallery-card"><img src="1.jpg" alt="Laptop 1"></div></div>
+                <div class="col-md-3" data-aos="zoom-in" data-aos-delay="100"><div class="gallery-card"><img src="2.jpg" alt="Laptop 2"></div></div>
+                <div class="col-md-3" data-aos="zoom-in" data-aos-delay="200"><div class="gallery-card"><img src="3.jpeg" alt="Laptop 3"></div></div>
+                <div class="col-md-3" data-aos="zoom-in" data-aos-delay="300"><div class="gallery-card"><img src="4.jpeg" alt="Laptop 4"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPECIFICATIONS -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5" data-aos="fade-up">Specifications</h2>
+            <div class="row g-4">
+                <div class="col-md-3" data-aos="zoom-in"><div class="spec-card"><i class="fa-solid fa-microchip spec-icon"></i><h5>Processor</h5><p>Intel Core i5</p></div></div>
+                <div class="col-md-3" data-aos="zoom-in" data-aos-delay="100"><div class="spec-card"><i class="fa-solid fa-memory spec-icon"></i><h5>RAM</h5><p>4GB DDR3 / DDR4</p></div></div>
+                <div class="col-md-3" data-aos="zoom-in" data-aos-delay="200"><div class="spec-card"><i class="fa-solid fa-hard-drive spec-icon"></i><h5>Storage</h5><p>500GB HDD / 250GB SSD</p></div></div>
+                <div class="col-md-3" data-aos="zoom-in" data-aos-delay="300"><div class="spec-card"><i class="fa-solid fa-tag spec-icon"></i><h5>Price</h5><p>Tsh 285,000/=</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2025 SULETECH. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1200 });
+
+        // Dark mode toggle with localStorage
+        const toggleTheme = document.querySelector(".toggle-theme");
+        const body = document.body;
+        if(localStorage.getItem("theme") === "dark") body.classList.add("dark");
+        toggleTheme.onclick = () => {
+            body.classList.toggle("dark");
+            localStorage.setItem("theme", body.classList.contains("dark") ? "dark" : "light");
+        };
+    </script>
+</body>
+</html>
